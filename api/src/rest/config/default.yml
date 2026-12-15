@@ -1,0 +1,7 @@
+app:
+  name: Sorting Hat REST service
+  security:
+    http:
+      publicUrls:
+        - /actuator/health
+        - /actuator/info
