@@ -37,6 +37,7 @@ func All() fx.Option {
 		fx.Provide(usecases.NewSignInUC),
 		fx.Provide(usecases.NewRefreshTokenUC),
 		fx.Provide(usecases.NewGetMeUC),
+		fx.Provide(usecases.NewChangePasswordUC),
 
 		fx.Provide(middlewares.NewJWTMiddleware),
 

@@ -4,6 +4,9 @@ const (
 	// 400_xxx
 	ErrorCode_BadRequest_CouldNotBindMultipartForm = 400_001
 	ErrorCode_BadRequest_InvalidRequest            = 400_002
+	// Not 401: clients treat 401 as an expired session and would sign the user out.
+	ErrorCode_BadRequest_WrongCurrentPassword = 400_003
+	ErrorCode_BadRequest_SamePassword         = 400_004
 
 	// 401_xxx
 	ErrorCode_Unauthorized_InvalidAuthHeader = 401_001

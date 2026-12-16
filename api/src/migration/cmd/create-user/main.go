@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/diagon-alley-cabin/sorting-hat/api/adapter/models"
 	"github.com/golibs-starter/golib"
@@ -75,7 +76,9 @@ func main() {
 	case err != nil:
 		fail(err)
 	default:
-		if err := db.Model(&user).Updates(models.UserModel{HashedPassword: string(hash), DisplayName: dn}).Error; err != nil {
+		// Like a password change in the app: sessions started before the reset end.
+		now := time.Now()
+		if err := db.Model(&user).Updates(models.UserModel{HashedPassword: string(hash), DisplayName: dn, PasswordChangedAt: &now}).Error; err != nil {
 			fail(err)
 		}
 		fmt.Printf("Updated password of user %q (id %d)\n", user.Username, user.ID)

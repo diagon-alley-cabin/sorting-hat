@@ -2,6 +2,7 @@ package usecases
 
 import (
 	"errors"
+	"time"
 
 	"github.com/diagon-alley-cabin/sorting-hat/api/adapter/repositories"
 	"github.com/diagon-alley-cabin/sorting-hat/api/core/constants"
@@ -54,6 +55,13 @@ func (uc *refreshTokenUC) Trigger(ctx *gin.Context, req requests.RefreshTokenReq
 	if err != nil {
 		log.WithCtx(ctx).Error(err)
 		return nil, utils.MakeException(constants.ErrorCode_InternalError_DatabaseError, "internal error")
+	}
+
+	// A password change signs out every session that started before it.
+	// iat has whole seconds, so compare against the change truncated to the second.
+	if user.PasswordChangedAt != nil && claims.IssuedAt != nil &&
+		claims.IssuedAt.Time.Before(user.PasswordChangedAt.Truncate(time.Second)) {
+		return nil, utils.MakeException(constants.ErrorCode_Unauthorized_InvalidJWT, "password changed, sign in again")
 	}
 
 	resp, err := issueTokenPair(uc.jwtSecret, user)

@@ -50,4 +50,5 @@ func RegisterGinRouters(p RegisterRoutersIn) {
 	users := v1.Group("/users")
 	users.Use(p.JWTMiddleware.Verify())
 	users.GET("/me", p.UserController.GetMe)
+	users.POST("/me/password", p.UserController.ChangePassword)
 }
